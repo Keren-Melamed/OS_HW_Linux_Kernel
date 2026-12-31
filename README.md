@@ -1,39 +1,28 @@
-# OS_HW_Linux_Kernel
+# Linux Kernel Modifications – Custom System Calls
 
-Linux 4.15.18 Kernel Modifications: Process-Tree Ranks & Syscall Ban Controls
+Custom modifications to the **Linux `4.15.18-custom`** kernel developed for the **Operating Systems (`02340123`)** course at the Technion – Israel Institute of Technology.
 
-Implementation of custom Linux kernel system calls and process-level security controls on Linux 4.15.18, developed as part of the Operating Systems (234123) course at the Technion – Israel Institute of Technology.
+This repository covers kernel-level process management, system call implementation, and PCB (`task_struct`) modifications.
 
-Overview
+## Features & Custom System Calls
 
-This project extends the Linux 4.15.18 kernel with two core capabilities:
+### Process-Tree Rank Management
+- **`sys_get_rank`**: Retrieves the rank of the specified process from its PCB (`task_struct`).
+- **`sys_count_subtree_rank`**: Iteratively traverses the process subtree and aggregates ranks across descendant processes.
+- **`sys_get_nearest_superior`**: Walks up the process tree to locate the nearest ancestor satisfying the rank criteria.
 
-Process-Tree Rank Hierarchy: Adds process metadata and traversal syscalls to query hierarchical rank relationships across parent/child process trees.
+### System Call Ban Controls
+- **`sys_set_ban`**: Configures process-level system call ban flags.
+- **`sys_check_ban`**: Checks whether a target system call is restricted for the current process, enforcing error precedence.
 
-Process-Level Syscall Ban Flags: Implements kernel-level restrictions that allow banning specific system calls per process.
+## Environment
+- **OS:** Ubuntu 18.04 (UTM Virtual Machine)
+- **Kernel:** Linux `4.15.18-custom`
+- **Language:** C
 
-Implemented System Calls
-
-Process-Tree Rank Queries
-
-sys_get_rank: Retrieves the rank of a given process.
-
-sys_count_subtree_rank: Computes the aggregate rank across a process's descendant subtree.
-
-sys_get_nearest_superior: Traverses upward through the process tree to locate the nearest ancestor (superior) matching the rank condition.
-
-Syscall Access Controls
-
-Added process-level syscall ban flags inside task_struct to track and enforce restricted system calls on a per-process basis.
-
-Environment
-
-Kernel Version: Linux 4.15.18
-
-OS / Toolchain: Ubuntu 18.04 LTS, GCC, Make
-
-Language: C
-
-Academic Note
-
-Developed for Operating Systems (234123) at the Technion – Israel Institute of Technology.
+## Build & Install (Summary)
+```bash
+make -j $(nproc) bzImage
+make -j $(nproc)
+sudo make modules_install
+sudo cp -f arch/x86/boot/bzImage /boot/vmlinuz-4.15.18-custom# OS_HW_Linux_Kernel
