@@ -26,3 +26,7 @@ make -j $(nproc) bzImage
 make -j $(nproc)
 sudo make modules_install
 sudo cp -f arch/x86/boot/bzImage /boot/vmlinuz-4.15.18-custom# OS_HW_Linux_Kernel
+
+
+## Academic Note
+Implemented as part of the Operating Systems (02340123) coursework at the Technion – Israel Institute of Technology.
